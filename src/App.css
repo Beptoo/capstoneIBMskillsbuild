@@ -1,0 +1,320 @@
+/* ── Reset / base ─────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, 'Segoe UI', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #1f2328;
+  background: #f7f8fa;
+  min-height: 100vh;
+}
+
+/* ── App shell ────────────────────────────────────────────────────────────── */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app__header {
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 1.5rem 1rem 1.25rem;
+  text-align: center;
+}
+
+.app__title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #1f2328;
+}
+
+.app__subtitle {
+  margin-top: 0.35rem;
+  color: #57606a;
+  font-size: 0.95rem;
+}
+
+.app__main {
+  flex: 1;
+  max-width: 760px;
+  width: 100%;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.app__footer {
+  text-align: center;
+  font-size: 0.8rem;
+  color: #57606a;
+  padding: 1.25rem 1rem;
+  border-top: 1px solid #e5e7eb;
+  margin-top: auto;
+}
+
+/* ── Section ──────────────────────────────────────────────────────────────── */
+.app__section {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 1.5rem;
+}
+
+.app__section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.app__section-title {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.app__filename {
+  font-weight: 400;
+  color: #57606a;
+}
+
+/* ── Upload zone ──────────────────────────────────────────────────────────── */
+.upload-zone {
+  border: 2px dashed #d0d7de;
+  border-radius: 10px;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  background: #ffffff;
+  user-select: none;
+  outline: none;
+}
+
+.upload-zone:focus-visible {
+  border-color: #3b82d4;
+  box-shadow: 0 0 0 3px rgba(59, 130, 212, 0.25);
+}
+
+.upload-zone:hover:not(.upload-zone--disabled) {
+  border-color: #3b82d4;
+  background: #f0f6ff;
+}
+
+.upload-zone--dragging {
+  border-color: #3b82d4;
+  background: #e8f1fc;
+}
+
+.upload-zone--disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.upload-zone__input {
+  display: none;
+}
+
+.upload-zone__icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.upload-zone__title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1f2328;
+  margin-bottom: 0.25rem;
+}
+
+.upload-zone__hint {
+  font-size: 0.82rem;
+  color: #57606a;
+}
+
+/* ── CV Form ──────────────────────────────────────────────────────────────── */
+.cv-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.cv-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.cv-form__label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1f2328;
+}
+
+.cv-form__hint {
+  font-weight: 400;
+  color: #57606a;
+}
+
+.cv-form__input,
+.cv-form__textarea {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.93rem;
+  color: #1f2328;
+  background: #ffffff;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  resize: vertical;
+}
+
+.cv-form__input:focus,
+.cv-form__textarea:focus {
+  outline: none;
+  border-color: #3b82d4;
+  box-shadow: 0 0 0 3px rgba(59, 130, 212, 0.2);
+}
+
+.cv-form__textarea {
+  min-height: 110px;
+}
+
+/* ── Action bar ───────────────────────────────────────────────────────────── */
+.app__actions {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ── Buttons ──────────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1.1rem;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.btn--primary {
+  background: #3b82d4;
+  color: #ffffff;
+  border-color: #3b82d4;
+}
+
+.btn--primary:hover {
+  background: #2d6bbf;
+  border-color: #2d6bbf;
+}
+
+.btn--secondary {
+  background: #ffffff;
+  color: #1f2328;
+  border-color: #d0d7de;
+  margin-top: 0.75rem;
+}
+
+.btn--secondary:hover {
+  background: #f7f8fa;
+}
+
+.btn--ghost {
+  background: transparent;
+  color: #57606a;
+  border-color: transparent;
+  font-weight: 400;
+  font-size: 0.85rem;
+  padding: 0.3rem 0.6rem;
+}
+
+.btn--ghost:hover {
+  background: #f7f8fa;
+  color: #1f2328;
+}
+
+/* ── Status messages ──────────────────────────────────────────────────────── */
+.status-loading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: #f0f6ff;
+  border: 1px solid #c9daf8;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  color: #1a4fa0;
+  font-size: 0.93rem;
+}
+
+.status-error {
+  background: #fff5f5;
+  border: 1px solid #fca5a5;
+  border-radius: 8px;
+  padding: 1.1rem 1.25rem;
+  color: #7f1d1d;
+}
+
+.status-error strong {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.95rem;
+}
+
+.status-error p {
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.status-warning {
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+  border-radius: 8px;
+  padding: 0.85rem 1.1rem;
+  color: #78350f;
+  font-size: 0.88rem;
+}
+
+/* ── Spinner ──────────────────────────────────────────────────────────────── */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.spinner {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid #c9daf8;
+  border-top-color: #3b82d4;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+/* ── Responsive ───────────────────────────────────────────────────────────── */
+@media (max-width: 520px) {
+  .app__section {
+    padding: 1.1rem;
+  }
+
+  .upload-zone {
+    padding: 1.75rem 1rem;
+  }
+}
